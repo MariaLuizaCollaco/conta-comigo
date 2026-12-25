@@ -1,9 +1,15 @@
+/* Configurações gerais */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     background-color: #f4f0fa;
     font-family: Arial, sans-serif;
     text-align: center;
-    padding-top: 100px;
+    margin: 0;
+    padding: 30px 20px;
 }
 
 h1 {
@@ -16,33 +22,25 @@ p {
     font-size: 18px;
 }
 
-button {
-    background-color: #6741a5;
-    color: white;
-    font-size: 16px;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-}
+/* Cartões financeiros */
 
-button:hover {
-    background-color: #4f2e85;
-}
 .resumo {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .card {
     background-color: white;
     padding: 20px;
     border-radius: 12px;
-    width: 180px;
+    width: 100%;
+    min-width: 0;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
+
 .card p {
     font-size: 26px;
     font-weight: bold;
@@ -59,14 +57,28 @@ button:hover {
 #despesas {
     color: #dc3545;
 }
+
+/* Organização do painel */
+
+.painel {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* Formulário de movimentações */
+
 .movimentacao {
     background-color: white;
-    max-width: 500px;
-    margin: 30px auto;
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    min-width: 0;
 }
+
 #formulario {
     display: flex;
     flex-direction: column;
@@ -81,8 +93,83 @@ button:hover {
 
 #formulario input,
 #formulario select {
+    width: 100%;
     padding: 12px;
     border: 1px solid #cccccc;
     border-radius: 8px;
     font-size: 16px;
+}
+
+/* Botões */
+
+button {
+    background-color: #6741a5;
+    color: white;
+    font-size: 16px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4f2e85;
+}
+
+/* Histórico de movimentações */
+
+.historico {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    min-height: 250px;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.historico table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.historico th {
+    background-color: #6741a5;
+    color: white;
+    padding: 15px;
+}
+
+.historico td {
+    padding: 15px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.historico tbody tr:hover {
+    background-color: #f4f0fa;
+}
+
+.receita {
+    color: #218838;
+    font-weight: bold;
+}
+
+.despesa {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 768px) {
+    .painel {
+        grid-template-columns: 1fr;
+    }
+
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
 }
