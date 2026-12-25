@@ -880,3 +880,226 @@ html {
     }
 
 }
+
+/* ================================= */
+/* PÁGINAS DE LOGIN E CADASTRO        */
+/* ================================= */
+
+.pagina-acesso {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #F4F7F2,
+        #DCEED1
+    );
+}
+
+.acesso-container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Voltar para o início */
+.voltar-inicio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--verde-escuro);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.voltar-inicio:hover {
+    text-decoration: underline;
+}
+
+/* Cartão de acesso */
+.acesso-card {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 15px 40px rgba(50, 122, 32, 0.08);
+}
+
+/* Logo */
+.logo-acesso {
+    display: block;
+    width: 210px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 30px;
+}
+
+/* Título */
+.acesso-titulo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.acesso-titulo h1 {
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.acesso-titulo p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Formulário */
+.formulario-acesso {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.formulario-acesso label {
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+/* Campos com ícones */
+.campo-acesso {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    padding: 0 14px;
+    transition: border-color 0.2s;
+}
+
+.campo-acesso i {
+    color: var(--verde-escuro);
+    font-size: 17px;
+}
+
+.campo-acesso input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    padding: 14px 0;
+    font-size: 13px;
+    color: var(--texto);
+}
+
+.campo-acesso input::placeholder {
+    color: #A0A89C;
+}
+
+.campo-acesso:focus-within {
+    border-color: var(--verde-principal);
+    box-shadow: 0 0 0 3px var(--verde-claro);
+}
+
+/* Botão de acesso */
+.botao-acesso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--verde-escuro);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.botao-acesso:hover {
+    background-color: #256018;
+}
+
+.botao-acesso:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Link de cadastro */
+.alternativa-acesso {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.alternativa-acesso a {
+    color: var(--verde-escuro);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.alternativa-acesso a:hover {
+    text-decoration: underline;
+}
+
+/* Aviso demonstrativo */
+.aviso-acesso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--verde-claro);
+    color: var(--verde-escuro);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 25px;
+}
+
+.aviso-acesso i {
+    font-size: 18px;
+}
+
+.aviso-acesso p {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Rodapé */
+.rodape-acesso {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--texto-secundario);
+}
+
+.rodape-acesso p {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.rodape-acesso span {
+    font-size: 10px;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+
+    .acesso-card {
+        padding: 25px;
+    }
+
+    .acesso-titulo h1 {
+        font-size: 22px;
+    }
+
+    .logo-acesso {
+        width: 180px;
+    }
+
+}
