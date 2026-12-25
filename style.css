@@ -231,3 +231,24 @@ button:hover {
     color: #555555;
     cursor: pointer;
 }
+/* Gráfico de despesas */
+.grafico {
+    background-color: white;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.grafico-container {
+    position: relative;
+    max-width: 450px;
+    height: 350px;
+    margin: 0 auto;
+}
+
+#mensagem-grafico {
+    font-size: 15px;
+    color: #777777;
+}

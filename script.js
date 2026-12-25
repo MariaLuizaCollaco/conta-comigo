@@ -3,6 +3,7 @@ let despesas = 0;
 let saldo = 0;
 
 let indiceEdicao = null;
+let graficoDespesas = null;
 
 // Recupera as movimentações salvas
 let movimentacoes = JSON.parse(
@@ -179,6 +180,130 @@ function verificarPeriodo(movimentacao) {
     return true;
 }
 
+// Atualiza o gráfico de despesas
+function atualizarGrafico() {
+
+    const categorias = {};
+
+    // Agrupa as despesas por categoria
+    movimentacoes.forEach(function(movimentacao) {
+
+        if (
+            movimentacao.tipo === "despesa" &&
+            verificarPeriodo(movimentacao)
+        ) {
+
+            const categoria =
+                movimentacao.categoria || "Outros";
+
+            categorias[categoria] =
+                (categorias[categoria] || 0) +
+                movimentacao.valor;
+        }
+
+    });
+
+    const nomes = Object.keys(categorias);
+    const valores = Object.values(categorias);
+
+    const mensagem =
+        document.getElementById("mensagem-grafico");
+
+    const canvas =
+        document.getElementById("graficoDespesas");
+
+    // Verifica se os elementos existem no HTML
+    if (!mensagem || !canvas) {
+        return;
+    }
+
+    // Remove o gráfico anterior
+    if (graficoDespesas) {
+
+        graficoDespesas.destroy();
+        graficoDespesas = null;
+
+    }
+
+    // Verifica se existem despesas
+    if (nomes.length === 0) {
+
+        mensagem.textContent =
+            "Nenhuma despesa registrada neste período.";
+
+        return;
+    }
+
+    // Verifica se a biblioteca foi carregada
+    if (typeof Chart === "undefined") {
+
+        mensagem.textContent =
+            "Não foi possível carregar o gráfico.";
+
+        return;
+    }
+
+    mensagem.textContent = "";
+
+    // Cria o gráfico
+    graficoDespesas = new Chart(canvas, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: nomes,
+
+            datasets: [{
+                data: valores,
+
+                backgroundColor: [
+                    "#6741a5",
+                    "#9575cd",
+                    "#42a5f5",
+                    "#26a69a",
+                    "#ffb74d",
+                    "#ef5350",
+                    "#ec407a",
+                    "#78909c",
+                    "#8bc34a",
+                    "#5c6bc0"
+                ],
+
+                borderWidth: 2,
+                borderColor: "#ffffff"
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    position: "bottom"
+                },
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label: function(contexto) {
+
+                            return contexto.label + ": " +
+                                formatarMoeda(contexto.raw);
+
+                        }
+                    }
+                }
+            }
+        }
+
+    });
+}
+
 // Atualiza o painel financeiro
 function atualizarPainel() {
 
@@ -196,9 +321,13 @@ function atualizarPainel() {
 
         // Calcula receitas e despesas
         if (movimentacao.tipo === "receita") {
+
             receitas += movimentacao.valor;
+
         } else {
+
             despesas += movimentacao.valor;
+
         }
 
         // Cria uma linha no histórico
@@ -253,7 +382,9 @@ function atualizarPainel() {
         botaoEditar.classList.add("botao-editar");
 
         botaoEditar.addEventListener("click", function() {
+
             editarMovimentacao(indice);
+
         });
 
         // Botão Excluir
@@ -263,9 +394,12 @@ function atualizarPainel() {
         botaoExcluir.classList.add("botao-excluir");
 
         botaoExcluir.addEventListener("click", function() {
+
             excluirMovimentacao(indice);
+
         });
 
+        // Adiciona os botões
         colunaAcoes.appendChild(botaoEditar);
         colunaAcoes.appendChild(botaoExcluir);
 
@@ -293,6 +427,9 @@ function atualizarPainel() {
 
     document.getElementById("saldo").textContent =
         formatarMoeda(saldo);
+
+    // Atualiza o gráfico
+    atualizarGrafico();
 }
 
 // Cadastra ou edita uma movimentação
