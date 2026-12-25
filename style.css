@@ -187,3 +187,22 @@ button:hover {
 .botao-excluir:hover {
     background-color: #b02a37;
 }
+/* Botão de edição */
+.botao-editar {
+    background-color: #6741a5;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.botao-editar:hover {
+    background-color: #4f2e85;
+}
+
+.botao-excluir {
+    margin: 3px;
+}

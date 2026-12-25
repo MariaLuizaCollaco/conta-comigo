@@ -2,13 +2,18 @@ let receitas = 0;
 let despesas = 0;
 let saldo = 0;
 
+// Controla a movimentação que está sendo editada
+let indiceEdicao = null;
+
 // Recupera as movimentações salvas
 let movimentacoes = JSON.parse(
     localStorage.getItem("movimentacoes")
 ) || [];
 
+// Seleciona os elementos do HTML
 const formulario = document.getElementById("formulario");
 const lista = document.getElementById("lista-movimentacoes");
+const botaoSalvar = document.getElementById("botao-salvar");
 
 // Formata os valores em reais
 function formatarMoeda(valor) {
@@ -26,6 +31,34 @@ function salvarMovimentacoes() {
     );
 }
 
+// Limpa o formulário e encerra a edição
+function limparFormulario() {
+    formulario.reset();
+    indiceEdicao = null;
+    botaoSalvar.textContent = "Adicionar movimentação";
+}
+
+// Edita uma movimentação
+function editarMovimentacao(indice) {
+
+    const movimentacao = movimentacoes[indice];
+
+    document.getElementById("descricao").value =
+        movimentacao.descricao;
+
+    document.getElementById("valor").value =
+        movimentacao.valor;
+
+    document.getElementById("tipo").value =
+        movimentacao.tipo;
+
+    indiceEdicao = indice;
+
+    botaoSalvar.textContent = "Salvar alterações";
+
+    document.getElementById("descricao").focus();
+}
+
 // Exclui uma movimentação
 function excluirMovimentacao(indice) {
 
@@ -34,8 +67,10 @@ function excluirMovimentacao(indice) {
     );
 
     if (confirmar) {
+
         movimentacoes.splice(indice, 1);
 
+        limparFormulario();
         salvarMovimentacoes();
         atualizarPainel();
     }
@@ -61,9 +96,11 @@ function atualizarPainel() {
         // Cria uma linha no histórico
         const linha = document.createElement("tr");
 
+        // Coluna de descrição
         const colunaDescricao = document.createElement("td");
         colunaDescricao.textContent = movimentacao.descricao;
 
+        // Coluna de tipo
         const colunaTipo = document.createElement("td");
 
         if (movimentacao.tipo === "receita") {
@@ -74,13 +111,24 @@ function atualizarPainel() {
             colunaTipo.classList.add("despesa");
         }
 
+        // Coluna de valor
         const colunaValor = document.createElement("td");
         colunaValor.textContent = formatarMoeda(movimentacao.valor);
 
-        // Cria a coluna de ações
+        // Coluna de ações
         const colunaAcoes = document.createElement("td");
 
-        // Cria o botão de exclusão
+        // Cria o botão Editar
+        const botaoEditar = document.createElement("button");
+
+        botaoEditar.textContent = "Editar";
+        botaoEditar.classList.add("botao-editar");
+
+        botaoEditar.addEventListener("click", function() {
+            editarMovimentacao(indice);
+        });
+
+        // Cria o botão Excluir
         const botaoExcluir = document.createElement("button");
 
         botaoExcluir.textContent = "Excluir";
@@ -90,6 +138,8 @@ function atualizarPainel() {
             excluirMovimentacao(indice);
         });
 
+        // Adiciona os botões
+        colunaAcoes.appendChild(botaoEditar);
         colunaAcoes.appendChild(botaoExcluir);
 
         // Adiciona as colunas à linha
@@ -116,7 +166,7 @@ function atualizarPainel() {
         formatarMoeda(saldo);
 }
 
-// Cadastra uma nova movimentação
+// Cadastra ou edita uma movimentação
 formulario.addEventListener("submit", function(evento) {
 
     evento.preventDefault();
@@ -131,12 +181,20 @@ formulario.addEventListener("submit", function(evento) {
         tipo: tipo
     };
 
-    movimentacoes.push(movimentacao);
+    // Verifica se é um novo cadastro ou uma edição
+    if (indiceEdicao === null) {
+
+        movimentacoes.push(movimentacao);
+
+    } else {
+
+        movimentacoes[indiceEdicao] = movimentacao;
+
+    }
 
     salvarMovimentacoes();
     atualizarPainel();
-
-    formulario.reset();
+    limparFormulario();
 
 });
 
