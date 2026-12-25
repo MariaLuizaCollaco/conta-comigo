@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar | Conta Comigo</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fontes -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body class="pagina-acesso">
+
+    <main class="acesso-container">
+
+        <!-- Voltar para a página inicial -->
+        <a href="index.html" class="voltar-inicio">
+
+            <i class="bi bi-arrow-left"></i>
+            Voltar para o início
+
+        </a>
+
+        <!-- Cartão de login -->
+        <section class="acesso-card">
+
+            <img
+                src="logo.png"
+                alt="Conta Comigo"
+                class="logo-acesso"
+            >
+
+            <div class="acesso-titulo">
+
+                <h1>Bem-vindo de volta!</h1>
+
+                <p>
+                    Entre na sua conta para continuar
+                    organizando suas finanças.
+                </p>
+
+            </div>
+
+            <!-- Formulário de login -->
+            <form id="formulario-login" class="formulario-acesso">
+
+                <!-- E-mail -->
+                <label for="email">E-mail demonstrativo</label>
+
+                <div class="campo-acesso">
+
+                    <i class="bi bi-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail fictício"
+                        required
+                    >
+
+                </div>
+
+                <!-- Senha -->
+                <label for="senha">Senha demonstrativa</label>
+
+                <div class="campo-acesso">
+
+                    <i class="bi bi-lock"></i>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite uma senha fictícia"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+                <!-- Mensagem de validação -->
+                <p id="mensagem-login" aria-live="polite"></p>
+
+                <!-- Botão de login -->
+                <button type="submit" class="botao-acesso">
+
+                    Entrar
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+            <!-- Link para cadastro -->
+            <div class="alternativa-acesso">
+
+                <p>
+                    Ainda não possui uma conta?
+                    <a href="cadastro.html">Cadastre-se</a>
+                </p>
+
+            </div>
+
+            <!-- Aviso demonstrativo -->
+            <div class="aviso-acesso">
+
+                <i class="bi bi-info-circle"></i>
+
+                <p>
+                    Ambiente demonstrativo de um projeto
+                    acadêmico. Utilize dados fictícios.
+                    Não utilize senhas reais.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Rodapé -->
+        <div class="rodape-acesso">
+
+            <p>
+                Desenvolvido por Maria Luiza Collaço Martins
+            </p>
+
+            <span>
+                Análise e Desenvolvimento de Sistemas • UNINTER
+            </span>
+
+        </div>
+
+    </main>
+
+    <!-- JavaScript de autenticação -->
+    <script src="auth.js"></script>
+
+</body>
+
+</html>
