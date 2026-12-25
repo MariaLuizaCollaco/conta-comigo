@@ -3,15 +3,39 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conta Comigo</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Conta Comigo</h1>
+    <header>
+        <h1>Conta Comigo</h1>
+    </header>
 
-    <p>Organize seu dinheiro e cuide do seu futuro!</p>
-    <button onclick="iniciar()">Começar agora</button>
+    <main>
+        <h2>Meu painel financeiro</h2>
+        <p>Acompanhe suas finanças pessoais.</p>
+        
+        <section class="resumo">
+
+    <div class="card">
+        <h3>Saldo atual</h3>
+        <p id="saldo">R$ 0,00</p>
+    </div>
+
+    <div class="card">
+        <h3>Receitas</h3>
+        <p id="receitas">R$ 0,00</p>
+    </div>
+
+    <div class="card">
+        <h3>Despesas</h3>
+        <p id="despesas">R$ 0,00</p>
+    </div>
+
+</section>
+    </main>
 
     <script src="script.js"></script>
 </body>
