@@ -2,7 +2,6 @@ let receitas = 0;
 let despesas = 0;
 let saldo = 0;
 
-// Controla a movimentação que está sendo editada
 let indiceEdicao = null;
 
 // Recupera as movimentações salvas
@@ -31,7 +30,7 @@ function salvarMovimentacoes() {
     );
 }
 
-// Limpa o formulário e encerra a edição
+// Limpa o formulário
 function limparFormulario() {
     formulario.reset();
     indiceEdicao = null;
@@ -51,6 +50,9 @@ function editarMovimentacao(indice) {
 
     document.getElementById("tipo").value =
         movimentacao.tipo;
+
+    document.getElementById("categoria").value =
+        movimentacao.categoria || "Outros";
 
     indiceEdicao = indice;
 
@@ -111,14 +113,22 @@ function atualizarPainel() {
             colunaTipo.classList.add("despesa");
         }
 
+        // Coluna de categoria
+        const colunaCategoria = document.createElement("td");
+
+        colunaCategoria.textContent =
+            movimentacao.categoria || "Outros";
+
         // Coluna de valor
         const colunaValor = document.createElement("td");
-        colunaValor.textContent = formatarMoeda(movimentacao.valor);
+
+        colunaValor.textContent =
+            formatarMoeda(movimentacao.valor);
 
         // Coluna de ações
         const colunaAcoes = document.createElement("td");
 
-        // Cria o botão Editar
+        // Botão Editar
         const botaoEditar = document.createElement("button");
 
         botaoEditar.textContent = "Editar";
@@ -128,7 +138,7 @@ function atualizarPainel() {
             editarMovimentacao(indice);
         });
 
-        // Cria o botão Excluir
+        // Botão Excluir
         const botaoExcluir = document.createElement("button");
 
         botaoExcluir.textContent = "Excluir";
@@ -145,6 +155,7 @@ function atualizarPainel() {
         // Adiciona as colunas à linha
         linha.appendChild(colunaDescricao);
         linha.appendChild(colunaTipo);
+        linha.appendChild(colunaCategoria);
         linha.appendChild(colunaValor);
         linha.appendChild(colunaAcoes);
 
@@ -174,14 +185,17 @@ formulario.addEventListener("submit", function(evento) {
     const descricao = document.getElementById("descricao").value;
     const valor = Number(document.getElementById("valor").value);
     const tipo = document.getElementById("tipo").value;
+    const categoria = document.getElementById("categoria").value;
 
+    // Cria o objeto da movimentação
     const movimentacao = {
         descricao: descricao,
         valor: valor,
-        tipo: tipo
+        tipo: tipo,
+        categoria: categoria
     };
 
-    // Verifica se é um novo cadastro ou uma edição
+    // Verifica se é cadastro ou edição
     if (indiceEdicao === null) {
 
         movimentacoes.push(movimentacao);

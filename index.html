@@ -44,13 +44,14 @@
 
                 <table>
                     <thead>
-                <tr>
-                    <th>Descrição</th>
-                    <th>Tipo</th>
-                    <th>Valor</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Categoria</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
 
                     <tbody id="lista-movimentacoes">
                     </tbody>
@@ -79,8 +80,23 @@
                         <option value="despesa">Despesa</option>
                     </select>
 
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="Salário">Salário</option>
+                        <option value="Renda extra">Renda extra</option>
+                        <option value="Alimentação">Alimentação</option>
+                        <option value="Moradia">Moradia</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Saúde">Saúde</option>
+                        <option value="Educação">Educação</option>
+                        <option value="Lazer">Lazer</option>
+                        <option value="Compras">Compras</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+
                     <button type="submit" id="botao-salvar">
-                              Adicionar movimentação
+                        Adicionar movimentação
                     </button>
 
                 </form>
