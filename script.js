@@ -1,72 +1,144 @@
-
 let receitas = 0;
 let despesas = 0;
 let saldo = 0;
 
+// Recupera as movimentações salvas
+let movimentacoes = JSON.parse(
+    localStorage.getItem("movimentacoes")
+) || [];
+
 const formulario = document.getElementById("formulario");
 const lista = document.getElementById("lista-movimentacoes");
 
-formulario.addEventListener("submit", function(evento) {
+// Formata os valores em reais
+function formatarMoeda(valor) {
+    return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}
 
-    evento.preventDefault();
+// Salva as movimentações
+function salvarMovimentacoes() {
+    localStorage.setItem(
+        "movimentacoes",
+        JSON.stringify(movimentacoes)
+    );
+}
 
-    // Captura os dados do formulário
-    const descricao = document.getElementById("descricao").value;
-    const valor = Number(document.getElementById("valor").value);
-    const tipo = document.getElementById("tipo").value;
+// Exclui uma movimentação
+function excluirMovimentacao(indice) {
 
-    // Calcula as receitas e despesas
-    if (tipo === "receita") {
-        receitas = receitas + valor;
-    } else {
-        despesas = despesas + valor;
+    const confirmar = confirm(
+        "Deseja excluir esta movimentação?"
+    );
+
+    if (confirmar) {
+        movimentacoes.splice(indice, 1);
+
+        salvarMovimentacoes();
+        atualizarPainel();
     }
+}
+
+// Atualiza o painel financeiro
+function atualizarPainel() {
+
+    receitas = 0;
+    despesas = 0;
+
+    lista.innerHTML = "";
+
+    movimentacoes.forEach(function(movimentacao, indice) {
+
+        // Calcula receitas e despesas
+        if (movimentacao.tipo === "receita") {
+            receitas += movimentacao.valor;
+        } else {
+            despesas += movimentacao.valor;
+        }
+
+        // Cria uma linha no histórico
+        const linha = document.createElement("tr");
+
+        const colunaDescricao = document.createElement("td");
+        colunaDescricao.textContent = movimentacao.descricao;
+
+        const colunaTipo = document.createElement("td");
+
+        if (movimentacao.tipo === "receita") {
+            colunaTipo.textContent = "Receita";
+            colunaTipo.classList.add("receita");
+        } else {
+            colunaTipo.textContent = "Despesa";
+            colunaTipo.classList.add("despesa");
+        }
+
+        const colunaValor = document.createElement("td");
+        colunaValor.textContent = formatarMoeda(movimentacao.valor);
+
+        // Cria a coluna de ações
+        const colunaAcoes = document.createElement("td");
+
+        // Cria o botão de exclusão
+        const botaoExcluir = document.createElement("button");
+
+        botaoExcluir.textContent = "Excluir";
+        botaoExcluir.classList.add("botao-excluir");
+
+        botaoExcluir.addEventListener("click", function() {
+            excluirMovimentacao(indice);
+        });
+
+        colunaAcoes.appendChild(botaoExcluir);
+
+        // Adiciona as colunas à linha
+        linha.appendChild(colunaDescricao);
+        linha.appendChild(colunaTipo);
+        linha.appendChild(colunaValor);
+        linha.appendChild(colunaAcoes);
+
+        lista.appendChild(linha);
+
+    });
 
     // Calcula o saldo
     saldo = receitas - despesas;
 
-    // Atualiza os valores na tela
+    // Atualiza os cartões financeiros
     document.getElementById("receitas").textContent =
-        "R$ " + receitas.toFixed(2);
+        formatarMoeda(receitas);
 
     document.getElementById("despesas").textContent =
-        "R$ " + despesas.toFixed(2);
+        formatarMoeda(despesas);
 
     document.getElementById("saldo").textContent =
-        "R$ " + saldo.toFixed(2);
+        formatarMoeda(saldo);
+}
 
-    // Cria uma nova linha no histórico
-    const linha = document.createElement("tr");
+// Cadastra uma nova movimentação
+formulario.addEventListener("submit", function(evento) {
 
-    // Cria a coluna de descrição
-    const colunaDescricao = document.createElement("td");
-    colunaDescricao.textContent = descricao;
+    evento.preventDefault();
 
-    // Cria a coluna de tipo
-    const colunaTipo = document.createElement("td");
+    const descricao = document.getElementById("descricao").value;
+    const valor = Number(document.getElementById("valor").value);
+    const tipo = document.getElementById("tipo").value;
 
-    // Diferencia receitas e despesas
-    if (tipo === "receita") {
-        colunaTipo.textContent = "Receita";
-        colunaTipo.classList.add("receita");
-    } else {
-        colunaTipo.textContent = "Despesa";
-        colunaTipo.classList.add("despesa");
-    }
+    const movimentacao = {
+        descricao: descricao,
+        valor: valor,
+        tipo: tipo
+    };
 
-    // Cria a coluna de valor
-    const colunaValor = document.createElement("td");
-    colunaValor.textContent = "R$ " + valor.toFixed(2);
+    movimentacoes.push(movimentacao);
 
-    // Adiciona as colunas à linha
-    linha.appendChild(colunaDescricao);
-    linha.appendChild(colunaTipo);
-    linha.appendChild(colunaValor);
+    salvarMovimentacoes();
+    atualizarPainel();
 
-    // Adiciona a linha ao histórico
-    lista.appendChild(linha);
-
-    // Limpa o formulário
     formulario.reset();
 
 });
+
+// Carrega o painel ao abrir a página
+atualizarPainel();

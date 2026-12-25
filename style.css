@@ -173,3 +173,17 @@ button:hover {
         font-size: 36px;
     }
 }
+/* Botão de exclusão */
+.botao-excluir {
+    background-color: #dc3545;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.botao-excluir:hover {
+    background-color: #b02a37;
+}
