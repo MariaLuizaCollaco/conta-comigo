@@ -13,6 +13,7 @@ let movimentacoes = JSON.parse(
 const formulario = document.getElementById("formulario");
 const lista = document.getElementById("lista-movimentacoes");
 const botaoSalvar = document.getElementById("botao-salvar");
+const campoData = document.getElementById("data");
 
 // Formata os valores em reais
 function formatarMoeda(valor) {
@@ -20,6 +21,28 @@ function formatarMoeda(valor) {
         style: "currency",
         currency: "BRL"
     });
+}
+
+// Formata a data no padrão brasileiro
+function formatarData(data) {
+
+    if (!data) {
+        return "Sem data";
+    }
+
+    return data.split("-").reverse().join("/");
+}
+
+// Preenche o campo com a data atual
+function preencherDataAtual() {
+
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoje.getDate()).padStart(2, "0");
+
+    campoData.value = `${ano}-${mes}-${dia}`;
 }
 
 // Salva as movimentações
@@ -32,9 +55,14 @@ function salvarMovimentacoes() {
 
 // Limpa o formulário
 function limparFormulario() {
+
     formulario.reset();
+
     indiceEdicao = null;
+
     botaoSalvar.textContent = "Adicionar movimentação";
+
+    preencherDataAtual();
 }
 
 // Edita uma movimentação
@@ -53,6 +81,8 @@ function editarMovimentacao(indice) {
 
     document.getElementById("categoria").value =
         movimentacao.categoria || "Outros";
+
+    campoData.value = movimentacao.data || "";
 
     indiceEdicao = indice;
 
@@ -98,9 +128,17 @@ function atualizarPainel() {
         // Cria uma linha no histórico
         const linha = document.createElement("tr");
 
+        // Coluna de data
+        const colunaData = document.createElement("td");
+
+        colunaData.textContent =
+            formatarData(movimentacao.data);
+
         // Coluna de descrição
         const colunaDescricao = document.createElement("td");
-        colunaDescricao.textContent = movimentacao.descricao;
+
+        colunaDescricao.textContent =
+            movimentacao.descricao;
 
         // Coluna de tipo
         const colunaTipo = document.createElement("td");
@@ -148,11 +186,11 @@ function atualizarPainel() {
             excluirMovimentacao(indice);
         });
 
-        // Adiciona os botões
         colunaAcoes.appendChild(botaoEditar);
         colunaAcoes.appendChild(botaoExcluir);
 
         // Adiciona as colunas à linha
+        linha.appendChild(colunaData);
         linha.appendChild(colunaDescricao);
         linha.appendChild(colunaTipo);
         linha.appendChild(colunaCategoria);
@@ -186,16 +224,16 @@ formulario.addEventListener("submit", function(evento) {
     const valor = Number(document.getElementById("valor").value);
     const tipo = document.getElementById("tipo").value;
     const categoria = document.getElementById("categoria").value;
+    const data = campoData.value;
 
-    // Cria o objeto da movimentação
     const movimentacao = {
         descricao: descricao,
         valor: valor,
         tipo: tipo,
-        categoria: categoria
+        categoria: categoria,
+        data: data
     };
 
-    // Verifica se é cadastro ou edição
     if (indiceEdicao === null) {
 
         movimentacoes.push(movimentacao);
@@ -212,5 +250,6 @@ formulario.addEventListener("submit", function(evento) {
 
 });
 
-// Carrega o painel ao abrir a página
+// Inicializa o sistema
+preencherDataAtual();
 atualizarPainel();
