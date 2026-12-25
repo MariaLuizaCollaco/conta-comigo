@@ -206,3 +206,28 @@ button:hover {
 .botao-excluir {
     margin: 3px;
 }
+/* Filtros de período */
+.filtros {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.filtros label {
+    font-weight: bold;
+    color: #555555;
+}
+
+.filtros select {
+    background-color: white;
+    padding: 10px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #555555;
+    cursor: pointer;
+}

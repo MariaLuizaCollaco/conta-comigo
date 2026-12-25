@@ -15,6 +15,9 @@ const lista = document.getElementById("lista-movimentacoes");
 const botaoSalvar = document.getElementById("botao-salvar");
 const campoData = document.getElementById("data");
 
+const filtroMes = document.getElementById("filtro-mes");
+const filtroAno = document.getElementById("filtro-ano");
+
 // Formata os valores em reais
 function formatarMoeda(valor) {
     return valor.toLocaleString("pt-BR", {
@@ -23,7 +26,7 @@ function formatarMoeda(valor) {
     });
 }
 
-// Formata a data no padrão brasileiro
+// Formata a data
 function formatarData(data) {
 
     if (!data) {
@@ -33,7 +36,7 @@ function formatarData(data) {
     return data.split("-").reverse().join("/");
 }
 
-// Preenche o campo com a data atual
+// Preenche a data atual
 function preencherDataAtual() {
 
     const hoje = new Date();
@@ -45,12 +48,50 @@ function preencherDataAtual() {
     campoData.value = `${ano}-${mes}-${dia}`;
 }
 
+// Preenche os anos disponíveis no filtro
+function preencherAnos() {
+
+    const anoSelecionado = filtroAno.value;
+    const anoAtual = new Date().getFullYear();
+
+    const anos = new Set([String(anoAtual)]);
+
+    movimentacoes.forEach(function(movimentacao) {
+
+        if (movimentacao.data) {
+            anos.add(movimentacao.data.split("-")[0]);
+        }
+
+    });
+
+    filtroAno.innerHTML =
+        '<option value="">Todos os anos</option>';
+
+    Array.from(anos).sort().reverse().forEach(function(ano) {
+
+        const opcao = document.createElement("option");
+
+        opcao.value = ano;
+        opcao.textContent = ano;
+
+        filtroAno.appendChild(opcao);
+
+    });
+
+    filtroAno.value = anos.has(anoSelecionado)
+        ? anoSelecionado
+        : "";
+}
+
 // Salva as movimentações
 function salvarMovimentacoes() {
+
     localStorage.setItem(
         "movimentacoes",
         JSON.stringify(movimentacoes)
     );
+
+    preencherAnos();
 }
 
 // Limpa o formulário
@@ -108,6 +149,36 @@ function excluirMovimentacao(indice) {
     }
 }
 
+// Verifica se a movimentação pertence ao período
+function verificarPeriodo(movimentacao) {
+
+    const mesSelecionado = filtroMes.value;
+    const anoSelecionado = filtroAno.value;
+
+    if (!mesSelecionado && !anoSelecionado) {
+        return true;
+    }
+
+    if (!movimentacao.data) {
+        return false;
+    }
+
+    const partesData = movimentacao.data.split("-");
+
+    const ano = partesData[0];
+    const mes = partesData[1];
+
+    if (mesSelecionado && mes !== mesSelecionado) {
+        return false;
+    }
+
+    if (anoSelecionado && ano !== anoSelecionado) {
+        return false;
+    }
+
+    return true;
+}
+
 // Atualiza o painel financeiro
 function atualizarPainel() {
 
@@ -117,6 +188,11 @@ function atualizarPainel() {
     lista.innerHTML = "";
 
     movimentacoes.forEach(function(movimentacao, indice) {
+
+        // Aplica o filtro de período
+        if (!verificarPeriodo(movimentacao)) {
+            return;
+        }
 
         // Calcula receitas e despesas
         if (movimentacao.tipo === "receita") {
@@ -144,11 +220,15 @@ function atualizarPainel() {
         const colunaTipo = document.createElement("td");
 
         if (movimentacao.tipo === "receita") {
+
             colunaTipo.textContent = "Receita";
             colunaTipo.classList.add("receita");
+
         } else {
+
             colunaTipo.textContent = "Despesa";
             colunaTipo.classList.add("despesa");
+
         }
 
         // Coluna de categoria
@@ -189,7 +269,7 @@ function atualizarPainel() {
         colunaAcoes.appendChild(botaoEditar);
         colunaAcoes.appendChild(botaoExcluir);
 
-        // Adiciona as colunas à linha
+        // Adiciona as colunas
         linha.appendChild(colunaData);
         linha.appendChild(colunaDescricao);
         linha.appendChild(colunaTipo);
@@ -201,7 +281,7 @@ function atualizarPainel() {
 
     });
 
-    // Calcula o saldo
+    // Calcula o saldo do período
     saldo = receitas - despesas;
 
     // Atualiza os cartões financeiros
@@ -250,6 +330,11 @@ formulario.addEventListener("submit", function(evento) {
 
 });
 
+// Atualiza o painel quando os filtros mudam
+filtroMes.addEventListener("change", atualizarPainel);
+filtroAno.addEventListener("change", atualizarPainel);
+
 // Inicializa o sistema
 preencherDataAtual();
+preencherAnos();
 atualizarPainel();

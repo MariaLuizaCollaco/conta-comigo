@@ -17,10 +17,36 @@
         <h2>Meu painel financeiro</h2>
         <p>Acompanhe suas finanças pessoais.</p>
 
+        <section class="filtros">
+
+            <label for="filtro-mes">Mês</label>
+            <select id="filtro-mes">
+                <option value="">Todos os meses</option>
+                <option value="01">Janeiro</option>
+                <option value="02">Fevereiro</option>
+                <option value="03">Março</option>
+                <option value="04">Abril</option>
+                <option value="05">Maio</option>
+                <option value="06">Junho</option>
+                <option value="07">Julho</option>
+                <option value="08">Agosto</option>
+                <option value="09">Setembro</option>
+                <option value="10">Outubro</option>
+                <option value="11">Novembro</option>
+                <option value="12">Dezembro</option>
+            </select>
+
+            <label for="filtro-ano">Ano</label>
+            <select id="filtro-ano">
+                <option value="">Todos os anos</option>
+            </select>
+
+        </section>
+
         <section class="resumo">
 
             <div class="card">
-                <h3>Saldo atual</h3>
+                <h3>Saldo do período</h3>
                 <p id="saldo">R$ 0,00</p>
             </div>
 
