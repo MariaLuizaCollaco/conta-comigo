@@ -1,3 +1,4 @@
+
 let receitas = 0;
 let despesas = 0;
 let saldo = 0;
@@ -21,10 +22,12 @@ const filtroAno = document.getElementById("filtro-ano");
 
 // Formata os valores em reais
 function formatarMoeda(valor) {
+
     return valor.toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"
     });
+
 }
 
 // Formata a data
@@ -35,6 +38,7 @@ function formatarData(data) {
     }
 
     return data.split("-").reverse().join("/");
+
 }
 
 // Preenche a data atual
@@ -47,6 +51,7 @@ function preencherDataAtual() {
     const dia = String(hoje.getDate()).padStart(2, "0");
 
     campoData.value = `${ano}-${mes}-${dia}`;
+
 }
 
 // Preenche os anos disponíveis no filtro
@@ -82,6 +87,7 @@ function preencherAnos() {
     filtroAno.value = anos.has(anoSelecionado)
         ? anoSelecionado
         : "";
+
 }
 
 // Salva as movimentações
@@ -93,6 +99,7 @@ function salvarMovimentacoes() {
     );
 
     preencherAnos();
+
 }
 
 // Limpa o formulário
@@ -105,6 +112,7 @@ function limparFormulario() {
     botaoSalvar.textContent = "Adicionar movimentação";
 
     preencherDataAtual();
+
 }
 
 // Edita uma movimentação
@@ -131,6 +139,7 @@ function editarMovimentacao(indice) {
     botaoSalvar.textContent = "Salvar alterações";
 
     document.getElementById("descricao").focus();
+
 }
 
 // Exclui uma movimentação
@@ -147,7 +156,9 @@ function excluirMovimentacao(indice) {
         limparFormulario();
         salvarMovimentacoes();
         atualizarPainel();
+
     }
+
 }
 
 // Verifica se a movimentação pertence ao período
@@ -178,6 +189,7 @@ function verificarPeriodo(movimentacao) {
     }
 
     return true;
+
 }
 
 // Atualiza o gráfico de despesas
@@ -199,6 +211,7 @@ function atualizarGrafico() {
             categorias[categoria] =
                 (categorias[categoria] || 0) +
                 movimentacao.valor;
+
         }
 
     });
@@ -212,7 +225,7 @@ function atualizarGrafico() {
     const canvas =
         document.getElementById("graficoDespesas");
 
-    // Verifica se os elementos existem no HTML
+    // Verifica se os elementos existem
     if (!mensagem || !canvas) {
         return;
     }
@@ -232,6 +245,7 @@ function atualizarGrafico() {
             "Nenhuma despesa registrada neste período.";
 
         return;
+
     }
 
     // Verifica se a biblioteca foi carregada
@@ -241,6 +255,7 @@ function atualizarGrafico() {
             "Não foi possível carregar o gráfico.";
 
         return;
+
     }
 
     mensagem.textContent = "";
@@ -255,24 +270,27 @@ function atualizarGrafico() {
             labels: nomes,
 
             datasets: [{
+
                 data: valores,
 
                 backgroundColor: [
-                    "#6741a5",
-                    "#9575cd",
-                    "#42a5f5",
-                    "#26a69a",
-                    "#ffb74d",
-                    "#ef5350",
-                    "#ec407a",
-                    "#78909c",
-                    "#8bc34a",
-                    "#5c6bc0"
+                    "#327A20",
+                    "#5BB434",
+                    "#82CC2A",
+                    "#A5D66A",
+                    "#206B54",
+                    "#48A999",
+                    "#B8A44C",
+                    "#547D9A",
+                    "#788B60",
+                    "#D4A373"
                 ],
 
                 borderWidth: 2,
-                borderColor: "#ffffff"
+                borderColor: "#FFFFFF"
+
             }]
+
         },
 
         options: {
@@ -296,12 +314,17 @@ function atualizarGrafico() {
                                 formatarMoeda(contexto.raw);
 
                         }
+
                     }
+
                 }
+
             }
+
         }
 
     });
+
 }
 
 // Atualiza o painel financeiro
@@ -375,7 +398,7 @@ function atualizarPainel() {
         // Coluna de ações
         const colunaAcoes = document.createElement("td");
 
-        // Botão Editar
+        // Botão editar
         const botaoEditar = document.createElement("button");
 
         botaoEditar.textContent = "Editar";
@@ -387,7 +410,7 @@ function atualizarPainel() {
 
         });
 
-        // Botão Excluir
+        // Botão excluir
         const botaoExcluir = document.createElement("button");
 
         botaoExcluir.textContent = "Excluir";
@@ -430,6 +453,7 @@ function atualizarPainel() {
 
     // Atualiza o gráfico
     atualizarGrafico();
+
 }
 
 // Cadastra ou edita uma movimentação
@@ -437,10 +461,18 @@ formulario.addEventListener("submit", function(evento) {
 
     evento.preventDefault();
 
-    const descricao = document.getElementById("descricao").value;
-    const valor = Number(document.getElementById("valor").value);
-    const tipo = document.getElementById("tipo").value;
-    const categoria = document.getElementById("categoria").value;
+    const descricao =
+        document.getElementById("descricao").value;
+
+    const valor =
+        Number(document.getElementById("valor").value);
+
+    const tipo =
+        document.getElementById("tipo").value;
+
+    const categoria =
+        document.getElementById("categoria").value;
+
     const data = campoData.value;
 
     const movimentacao = {
